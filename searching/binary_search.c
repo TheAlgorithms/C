@@ -50,27 +50,21 @@ int binarysearch1(const int *arr, int l, int r, int x)
  */
 int binarysearch2(const int *arr, int l, int r, int x)
 {
-    int mid = l + (r - l) / 2;
-
-    while (arr[mid] != x)
+    while (l <= r)
     {
-        if (r <= l || r < 0)
-            return -1;
+        int mid = l + (r - l) / 2;
+
+        if (arr[mid] == x)
+            return mid;
 
         if (arr[mid] > x)
-            // If element is smaller than middle
             r = mid - 1;
         else
-            // Else element is in right subarray
             l = mid + 1;
-
-        mid = l + (r - l) / 2;
     }
 
-    // When element is not present in array
-    return mid;
+    return -1;
 }
-
 /** Test implementations */
 void test()
 {
