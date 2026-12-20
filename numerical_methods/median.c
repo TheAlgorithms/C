@@ -39,7 +39,7 @@ int main()
 
     if (n % 2 == 0)
     {
-        median = (a[n / 2] + a[(n / 2) - 1]) / 2;
+        median = (a[n / 2] + a[(n / 2) - 1]) / 2.0f;
     }
     else
     {
