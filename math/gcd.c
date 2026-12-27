@@ -1,7 +1,7 @@
 #include <stdio.h>
 
 // Euclid's algorithm
-int GCD(int x, int y)
+unsigned int GCD(unsigned int x, unsigned int y)
 {
     if (y == 0)
         return x;
@@ -12,6 +12,11 @@ int main()
 {
     int a, b;
     printf("Input two numbers:\n");
-    scanf("%d %d", &a, &b);
-    printf("Greatest common divisor: %d\n", GCD(a, b));
+    if (scanf("%d %d", &a, &b) != 2)
+        return 1;
+
+    // Unsigned arithmetic also represents the magnitude of INT_MIN.
+    unsigned int x = a < 0 ? 0u - (unsigned int)a : (unsigned int)a;
+    unsigned int y = b < 0 ? 0u - (unsigned int)b : (unsigned int)b;
+    printf("Greatest common divisor: %u\n", GCD(x, y));
 }
