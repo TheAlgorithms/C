@@ -50,25 +50,21 @@ int binarysearch1(const int *arr, int l, int r, int x)
  */
 int binarysearch2(const int *arr, int l, int r, int x)
 {
-    int mid = l + (r - l) / 2;
-
-    while (arr[mid] != x)
+    while (l <= r)
     {
-        if (r <= l || r < 0)
-            return -1;
+        int mid = l + (r - l) / 2;
+
+        if (arr[mid] == x)
+            return mid;
 
         if (arr[mid] > x)
-            // If element is smaller than middle
             r = mid - 1;
         else
-            // Else element is in right subarray
             l = mid + 1;
-
-        mid = l + (r - l) / 2;
     }
 
     // When element is not present in array
-    return mid;
+    return -1;
 }
 
 /** Test implementations */
@@ -99,6 +95,26 @@ void test()
     result = binarysearch2(arr, 0, n - 1, x);
     assert(result == -1);
     printf("passed iterative...\n");
+
+    printf("Test 3: empty ranges.... ");
+    assert(binarysearch2(arr, 0, -1, 2) == -1);
+    assert(binarysearch2(NULL, 0, -1, 2) == -1);
+    assert(binarysearch2(arr, 3, 2, 10) == -1);
+    printf("passed\n");
+
+    printf("Test 4: boundary values.... ");
+    assert(binarysearch2(arr, 0, n - 1, 2) == 0);
+    assert(binarysearch2(arr, 0, n - 1, 40) == n - 1);
+    assert(binarysearch2(arr, 0, n - 1, 1) == -1);
+    assert(binarysearch2(arr, 0, n - 1, 41) == -1);
+    printf("passed\n");
+
+    printf("Test 5: single element.... ");
+    assert(binarysearch2(arr, 0, 0, 2) == 0);
+    assert(binarysearch2(arr, 0, 0, 1) == -1);
+    assert(binarysearch2(arr, 0, 0, 3) == -1);
+    printf("passed\n");
+
 }
 
 /** Main function */
